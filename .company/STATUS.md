@@ -14,3 +14,7 @@ Browser root URL retained a cached redirect from the initial failure; network ro
 
 Merged in PR 2 and deployed to https://egah.shiftcodes.net/ (not on Jendock: `scp` index.html to /var/www/egah.shiftcodes.net, owner www-data, mode 644). SHA256 136dac491c4de9b1cdfaac6f40f3c89f152f0945506922f7963915d809432bf9. Rollback: index.html.bak-20261225 in the same folder.
 Menu images are pinned on jsDelivr to commit 83c92d4dd2ccec02d1f7b941299c0f9174ef635a. Sonnet implemented (Codex at its limit, owner approved). Branch feat/new-year-menu deleted after merge.
+
+# ShiftCodes footer credit — 2026-12-25
+
+Merged in PR 4 and deployed the same way (scp). SHA256 e4ee927dd3ac1f07c690700ac9d7c3bed0084eca2790f7ee3b4729e254878dbd. Rollback: index.html.bak-20261225-2. Branch feat/shiftcodes-credit deleted after merge.
