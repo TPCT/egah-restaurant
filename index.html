@@ -373,6 +373,9 @@
   .sign::before, .sign::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .sign + small { display: block; text-align: center; margin-top: 14px; font-size: 11px; letter-spacing: .2em; color: var(--muted); }
   :root[lang="ar"] .sign + small { font-size: 13px; letter-spacing: 0; }
+  .credit { display: flex; align-items: center; gap: 6px; width: max-content; min-height: 24px; margin: 8px auto 0; font-size: 12px; color: var(--muted); }
+  .credit:hover { color: var(--copper-light); }
+  :root[lang="ar"] .credit { font-size: 13px; }
 
   /* Language swap: quick crossfade */
   main, .nav { transition: opacity .25s ease; }
@@ -536,6 +539,7 @@
       </a>
       <div class="sign"><span class="logo" style="--s:56px"><img src="https://cdn.jsdelivr.net/gh/TPCT/egah-restaurant@cc0953ef5913fa2682a2ae27464f892beea832e4/images/logo-192.webp" width="192" height="192" decoding="async" alt="EGAH logo"></span></div>
       <small data-i18n="footer">Restaurant &amp; Cafe · Al Khobar</small>
+      <a class="credit" href="https://shiftcodes.net" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/TPCT/egah-restaurant@3d4269d9ef565f495a9ae8f9948c7c3cc40b8107/images/shiftcodes-mark.webp" alt="" width="12" height="12" loading="lazy" decoding="async"><span data-i18n="credit">Powered by <bdi dir="ltr">Shiftcodes</bdi></span></a>
     </div>
   </footer>
 </main>
@@ -567,6 +571,7 @@
       hoursTitle: 'From first<br>light to<br>late nights', hoursTime: '07:00 AM — 12:00 AM &nbsp;·&nbsp; Daily',
       closerTitle: 'A little closer.', seaTitle: 'See you<br>by the sea.', reserveRing: 'Reserve<br>a table',
       address: 'Al Sahil, St. 3, Bldg 3098, Al Khobar 34611', footer: 'Restaurant &amp; Cafe · Al Khobar',
+      credit: 'Powered by <bdi dir="ltr">Shiftcodes</bdi>',
       marquee: 'Taste<em>✦</em>View<em>✦</em>Feel<em>✦</em>Al Khobar<em>✦</em>Arabian Gulf<em>✦</em>',
       menu: 'Menu', location: 'Location',
       newYearMenu: 'New Year Menu', newYearAlt: 'EGAH New Year 2027 set menu, 600 SAR per 2 persons',
@@ -586,6 +591,7 @@
       hoursTitle: 'من أول<br>ضوء حتى<br>آخر الليل', hoursTime: 'يوميًا &nbsp;·&nbsp; من 7 صباحًا حتى 12 منتصف الليل',
       closerTitle: 'أقرب إليكم.', seaTitle: 'نراكم<br>على البحر.', reserveRing: 'احجز<br>طاولة',
       address: 'حي الساحل، شارع 3، مبنى 3098، الخبر 34611', footer: 'مطعم وكافيه · الخبر',
+      credit: 'تطوير <bdi dir="ltr">Shiftcodes</bdi>',
       marquee: 'تذوّق<em>✦</em>تأمّل<em>✦</em>استمتع<em>✦</em>الخبر<em>✦</em>الخليج العربي<em>✦</em>',
       instagram: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">إنستغرام</span>', tiktok: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">تيك توك</span>', snapchat: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">سناب شات</span>', facebook: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">فيسبوك</span>',
       menu: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">قائمة الطعام</span>',
