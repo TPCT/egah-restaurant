@@ -9,3 +9,8 @@ Deployment: atomic index replacement, server/local SHA256 4065beb089f34b25578f6c
 QA: both inline scripts pass node --check. Independent reviewer found no blockers. Internal browser: English/LTR and Arabic/RTL desktop (1265px) and mobile (390px), hero, communication links, food imagery, hours, footer; menu click opens actual restaurant menu. Zero broken loaded image tags, zero console errors in checked desktop run, no horizontal overflow at checked desktop/mobile widths. Phone/mail destinations inspected without placing calls or sending mail. Other external social destinations not exercised end to end. Reduced-motion arithmetic reviewed, device setting not exercised.
 
 Browser root URL retained a cached redirect from the initial failure; network root is 200, acceptance used ?v=20261111 to bypass that cached redirect. The temporary preview was moved outside web root after acceptance. No Docker used; no LMS files modified.
+
+# New Year 2027 menu popup — 2026-12-25
+
+Merged in PR 2 and deployed to https://egah.shiftcodes.net/ (not on Jendock: `scp` index.html to /var/www/egah.shiftcodes.net, owner www-data, mode 644). SHA256 136dac491c4de9b1cdfaac6f40f3c89f152f0945506922f7963915d809432bf9. Rollback: index.html.bak-20261225 in the same folder.
+Menu images are pinned on jsDelivr to commit 83c92d4dd2ccec02d1f7b941299c0f9174ef635a. Sonnet implemented (Codex at its limit, owner approved). Branch feat/new-year-menu deleted after merge.
