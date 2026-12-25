@@ -318,6 +318,37 @@
   .closer .photo { aspect-ratio: 4 / 5; max-height: 640px; --img: url("https://cdn.jsdelivr.net/gh/TPCT/egah-restaurant@cc0953ef5913fa2682a2ae27464f892beea832e4/images/interior.webp"); }
   @media (min-width: 820px) { .closer .wrap { grid-template-columns: 1fr 1fr; align-items: center; } }
 
+  /* ---------- New Year menu popup ---------- */
+  html.ny-lock { overflow-y: hidden; scrollbar-gutter: stable; }
+  .ny {
+    position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-width: 100%; max-height: 100vh; max-height: 100dvh;
+    margin: 0; border: 0; background: var(--black); color: var(--white); overflow: hidden;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .ny:not([open]) { display: none; }
+  .ny[open] { display: flex; flex-direction: column; animation: ny-in .25s var(--ease); }
+  @keyframes ny-in { from { opacity: 0; } }
+  .ny [hidden] { display: none; }
+  .ny button { flex: none; padding: 0; border: 0; background: none; cursor: pointer; }
+  .ny .ny-close { align-self: flex-end; display: grid; place-items: center; width: 48px; height: 48px; margin: 2px; }
+  .ny .ny-close:focus-visible { outline-offset: -6px; }
+  .ny-close svg { width: 18px; height: 18px; }
+  .ny-scroll { flex: 1 1 0; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; }
+  .ny-scroll > * { margin: auto; }
+  .ny .ny-zoom { width: 100%; cursor: zoom-in; }
+  .ny .ny-zoom[aria-pressed="true"] { width: 220%; cursor: zoom-out; }
+  .ny .ny-zoom:focus-visible { outline-offset: -1px; }
+  .ny-zoom img { display: block; width: 100%; max-width: none; height: auto; }
+  .ny:not(.is-ready) .ny-zoom img { opacity: 0; }
+  .ny-status { position: absolute; top: 50%; left: 0; right: 0; margin: 0; text-align: center; color: var(--white); opacity: .7; pointer-events: none; }
+  .ny-error { padding: 24px; text-align: center; }
+  .ny-error a { color: var(--copper); text-decoration: underline; }
+  @media (min-width: 720px) and (min-height: 480px) {
+    .ny .ny-zoom { width: min(100%, calc((100vh - 52px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1080 / 1532)); }
+    @supports (height: 100dvh) { .ny .ny-zoom { width: min(100%, calc((100dvh - 52px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 1080 / 1532)); } }
+    .ny .ny-zoom[aria-pressed="true"] { width: 1100px; }
+  }
+
   /* ---------- Sea + footer ---------- */
   .sea { --img: url("https://cdn.jsdelivr.net/gh/TPCT/egah-restaurant@cc0953ef5913fa2682a2ae27464f892beea832e4/images/terrace.webp"); }
   .sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,15,.75) 0%, rgba(20,18,15,.3) 40%, rgba(20,18,15,.85) 68%, rgba(20,18,15,.98) 100%); }
@@ -407,6 +438,7 @@
     .ring:hover, .ring:active, .socials a:hover svg, .socials a:active, .pill:active { transform: none !important; }
     [dir="rtl"] .socials a:hover svg { transform: scaleX(-1) !important; }
     .socials a:hover { padding-inline-start: 4px; }
+    .ny[open] { animation: none; }
   }
 </style>
 </head>
@@ -452,12 +484,13 @@
       <div>
         <h2 class="display md split reveal" data-i18n="closerTitle">A little closer.</h2>
         <ul class="socials">
-          <li><a class="reveal" href="https://egah-restaurant-cafe.yallaqrcodes.com/branch/1/" target="_blank" rel="noopener"><span class="n">01</span><span class="lbl" data-i18n="menu">Menu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
-          <li><a class="reveal" href="https://maps.app.goo.gl/c2zhGYJmhzQAriEw7" target="_blank" rel="noopener"><span class="n">02</span><span class="lbl" data-i18n="location">Location</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
-          <li><a class="reveal" href="https://www.instagram.com/egahrestaurant/" target="_blank" rel="noopener"><span class="n">03</span><span class="lbl" data-i18n="instagram">Instagram</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
-          <li><a class="reveal" href="https://www.tiktok.com/@egah.restaurant.c" target="_blank" rel="noopener"><span class="n">04</span><span class="lbl" data-i18n="tiktok">TikTok</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
-          <li><a class="reveal" href="https://snapchat.com/t/yhr92OtX" target="_blank" rel="noopener"><span class="n">05</span><span class="lbl" data-i18n="snapchat">Snapchat</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
-          <li><a class="reveal" href="https://www.facebook.com/profile.php?id=61595356824503" target="_blank" rel="noopener"><span class="n">06</span><span class="lbl" data-i18n="facebook">Facebook</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a class="reveal ny-row" href="https://cdn.jsdelivr.net/gh/TPCT/egah-restaurant@83c92d4dd2ccec02d1f7b941299c0f9174ef635a/images/new-year-2027-en-1748.webp" target="_blank" rel="noopener" aria-haspopup="dialog"><span class="n">01</span><span class="lbl" data-i18n="newYearMenu">New Year Menu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 3v10M3 8h10"/></svg></a></li>
+          <li><a class="reveal" href="https://egah-restaurant-cafe.yallaqrcodes.com/branch/1/" target="_blank" rel="noopener"><span class="n">02</span><span class="lbl" data-i18n="menu">Menu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a class="reveal" href="https://maps.app.goo.gl/c2zhGYJmhzQAriEw7" target="_blank" rel="noopener"><span class="n">03</span><span class="lbl" data-i18n="location">Location</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a class="reveal" href="https://www.instagram.com/egahrestaurant/" target="_blank" rel="noopener"><span class="n">04</span><span class="lbl" data-i18n="instagram">Instagram</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a class="reveal" href="https://www.tiktok.com/@egah.restaurant.c" target="_blank" rel="noopener"><span class="n">05</span><span class="lbl" data-i18n="tiktok">TikTok</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a class="reveal" href="https://snapchat.com/t/yhr92OtX" target="_blank" rel="noopener"><span class="n">06</span><span class="lbl" data-i18n="snapchat">Snapchat</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+          <li><a class="reveal" href="https://www.facebook.com/profile.php?id=61595356824503" target="_blank" rel="noopener"><span class="n">07</span><span class="lbl" data-i18n="facebook">Facebook</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
         </ul>
       </div>
       <div class="photo night reveal" role="img" aria-label="EGAH dining room overlooking the sea"></div>
@@ -507,6 +540,15 @@
   </footer>
 </main>
 
+<dialog class="ny">
+  <button class="ny-close" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <div class="ny-scroll" dir="ltr">
+    <button class="ny-zoom" type="button" aria-pressed="false" aria-describedby="ny-img"><img id="ny-img" width="1080" height="1532" decoding="async" alt=""></button>
+    <p class="ny-error" hidden><span></span> <a target="_blank" rel="noopener"></a></p>
+  </div>
+  <p class="ny-status" role="status" hidden></p>
+</dialog>
+
 <script>
 (function () {
   var root = document.documentElement;
@@ -527,6 +569,8 @@
       address: 'Al Sahil, St. 3, Bldg 3098, Al Khobar 34611', footer: 'Restaurant &amp; Cafe · Al Khobar',
       marquee: 'Taste<em>✦</em>View<em>✦</em>Feel<em>✦</em>Al Khobar<em>✦</em>Arabian Gulf<em>✦</em>',
       menu: 'Menu', location: 'Location',
+      newYearMenu: 'New Year Menu', newYearAlt: 'EGAH New Year 2027 set menu, 600 SAR per 2 persons',
+      newYearClose: 'Close', newYearZoom: 'Zoom the menu image', newYearLoading: 'Loading…', newYearError: 'The menu image could not load.', newYearLink: 'Open the image',
       instagram: 'Instagram', tiktok: 'TikTok', snapchat: 'Snapchat', facebook: 'Facebook',
       qrTitle: 'Scan to call', qrText: 'Point your phone camera to call us and reserve',
       toggle: 'عربي', toggleLang: 'ar'
@@ -546,12 +590,16 @@
       instagram: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">إنستغرام</span>', tiktok: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">تيك توك</span>', snapchat: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">سناب شات</span>', facebook: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">فيسبوك</span>',
       menu: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">قائمة الطعام</span>',
       location: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">الموقع</span>',
+      newYearMenu: '<span lang="ar" style="font-family:\'IBM Plex Sans Arabic\',sans-serif">قائمة طعام رأس السنة</span>', newYearAlt: 'قائمة طعام رأس السنة 2027 من إيجة، 600 ريال للفردين',
+      newYearClose: 'إغلاق', newYearZoom: 'تكبير صورة القائمة', newYearLoading: 'جارٍ التحميل…', newYearError: 'تعذّر تحميل صورة القائمة.', newYearLink: 'افتح الصورة',
       qrTitle: 'امسح للاتصال', qrText: 'وجّه كاميرا جوالك للاتصال بنا والحجز',
       toggle: 'EN', toggleLang: 'en'
     }
   };
 
   var langBtn = document.querySelector('.lang');
+  var nyRow = document.querySelector('.ny-row');
+  var NY = 'https://cdn.jsdelivr.net/gh/TPCT/egah-restaurant@83c92d4dd2ccec02d1f7b941299c0f9174ef635a/images/new-year-2027-';
   function applyLang(lang) {
     var t = T[lang];
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -568,6 +616,7 @@
     });
     langBtn.textContent = t.toggle; langBtn.lang = t.toggleLang;
     langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    if (nyRow) nyRow.href = NY + lang + '-1748.webp';
     if (window.__egahTypeRestart) window.__egahTypeRestart();
     else {
       var tw0 = document.querySelector('.hero-title .tw'), p0 = t.phrases[0], k = p0.lastIndexOf(' ') + 1;
@@ -584,6 +633,79 @@
       setTimeout(function () { applyLang(next); root.classList.remove('is-swapping'); }, 250);
     });
   } catch (e) {}
+
+  /* ---------- New Year menu popup: image is requested only on first open ---------- */
+  try {
+    var dlg = document.querySelector('.ny');
+    if (nyRow && dlg && dlg.showModal) {
+      var scroller = dlg.querySelector('.ny-scroll'), zoomBtn = dlg.querySelector('.ny-zoom'), img = zoomBtn.querySelector('img');
+      var closeBtn = dlg.querySelector('.ny-close'), status = dlg.querySelector('.ny-status'), errBox = dlg.querySelector('.ny-error');
+      var sx = 0, sy = 0;
+      var setState = function (state) {
+        dlg.classList.toggle('is-ready', state === 'ready');
+        status.hidden = state !== 'loading';
+        errBox.hidden = state !== 'error';
+        zoomBtn.hidden = state === 'error';
+      };
+      var zoom = function (on) {
+        zoomBtn.setAttribute('aria-pressed', on);
+        /* Larger sizes when zoomed, so the browser picks the sharp file */
+        img.sizes = on ? '(min-width: 720px) and (min-height: 480px) 1100px, 220vw' : '(min-width: 720px) and (min-height: 480px) 70vh, 100vw';
+      };
+      img.addEventListener('load', function () { setState('ready'); });
+      img.addEventListener('error', function () { setState('error'); });
+      nyRow.addEventListener('click', function (e) {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var lang = root.lang === 'ar' ? 'ar' : 'en', t = T[lang];
+        var loaded = img.getAttribute('data-lang') === lang && img.complete && img.naturalWidth > 0;
+        dlg.setAttribute('aria-label', t.newYearMenu.replace(/<[^>]+>/g, ''));
+        closeBtn.setAttribute('aria-label', t.newYearClose);
+        zoomBtn.setAttribute('aria-label', t.newYearZoom);
+        img.alt = t.newYearAlt;
+        status.textContent = t.newYearLoading;
+        errBox.dir = root.dir;
+        errBox.firstElementChild.textContent = t.newYearError;
+        errBox.lastElementChild.textContent = t.newYearLink;
+        errBox.lastElementChild.href = NY + lang + '-1748.webp';
+        zoom(false);
+        if (loaded) setState('ready');
+        else {
+          img.removeAttribute('srcset'); img.removeAttribute('src');
+          img.setAttribute('data-lang', lang);
+          setState('loading');
+          img.srcset = NY + lang + '-1080.webp 1080w, ' + NY + lang + '-1748.webp 1748w';
+          img.src = NY + lang + '-1080.webp';
+        }
+        sx = window.pageXOffset; sy = window.pageYOffset;
+        root.classList.add('ny-lock');
+        dlg.showModal();
+        scroller.scrollTop = 0; scroller.scrollLeft = 0;
+      });
+      /* Toggle zoom, keeping the tapped point (or the middle, from the keyboard) in view */
+      zoomBtn.addEventListener('click', function (e) {
+        if (!dlg.classList.contains('is-ready')) return;
+        var r = img.getBoundingClientRect(), fx = 0.5, fy = 0.5;
+        if (e.detail) { fx = (e.clientX - r.left) / r.width; fy = (e.clientY - r.top) / r.height; }
+        zoom(zoomBtn.getAttribute('aria-pressed') !== 'true');
+        var z = img.getBoundingClientRect(), box = scroller.getBoundingClientRect();
+        scroller.scrollLeft += z.left + fx * z.width - (box.left + box.width / 2);
+        scroller.scrollTop += z.top + fy * z.height - (box.top + box.height / 2);
+      });
+      closeBtn.addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) {
+        /* Outside the image; a click on the scroller's own scrollbar doesn't count */
+        if (e.target === dlg || (e.target === scroller && e.offsetX < scroller.clientWidth && e.offsetY < scroller.clientHeight)) dlg.close();
+      });
+      dlg.addEventListener('close', function () {
+        root.classList.remove('ny-lock');
+        root.style.scrollBehavior = 'auto'; // restore instantly, not smoothly
+        window.scrollTo(sx, sy);
+        nyRow.focus({ preventScroll: true });
+        root.style.scrollBehavior = '';
+      });
+    }
+  } catch (err) {}
 
   /* ---------- Hero typewriter: type, hold, erase, next phrase ---------- */
   var startTyping = function () {};
